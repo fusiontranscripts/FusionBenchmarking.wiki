@@ -94,3 +94,28 @@ sim_testis	TrinityFusion-D	./samples/sim_testis/TRINITY_FUSION_D_hg19/TrinityFus
 sim_heart	STAR_FUSION_v1.5	./samples/sim_heart/STAR_FUSION_v1.5_hg19_Apr042019/star-fusion.fusion_predictions.abridg
 ```
 
+#### 2.  Collecting the fusion prediction results into a consistent format:
+
+    ${FUSION_BENCHMARKING}/benchmarking/collect_preds.pl fusion_result_file_listing.dat > preds.collected
+
+with formatting like so:
+
+```
+sample  prog    fusion  J       S
+sim_colon	JAFFA-Assembly	DOCK9--PKN2	42	167
+sim_adipose	PIZZLY	PRAMEF15--NAPG	48	749
+sim_colon	STARSEQR	RMDN3--KRT79	17	66
+sim_testis	PRADA	FRG1--SLIRP	617	737
+sim_colon	deFuse	MORC1--CYP11B1	786	13
+sim_testis	nFuse	AGPS--PPP5C	2	5
+sim_colon	PIZZLY	THOC1--CCDC120	1	5
+sim_brain	ChimPipe	IL25--USP31	216	626
+sim_colon	MapSplice	CCDC90B--SCAF11	213	814
+sim_heart	MapSplice	C1orf170--NUAK2	1037	1896
+sim_adipose	PRADA	ANO5--BMP6	32	61
+sim_brain	PIZZLY	CT47A12--TLDC2	41	198
+sim_brain	ChimeraScan	PDXP--CCNH	95	296
+sim_adipose	deFuse	PPT1--PHF5A	6542	59
+```
+
+Here, J = number of junction (split) reads, and S = number of spanning fragments.
