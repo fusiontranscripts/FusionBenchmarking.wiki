@@ -16,7 +16,16 @@ Reads were simulated based on genuine RNA-seq data sets containing either 50 or 
 
 #### Simulated 50 base paired-end reads.
 
-(samples defined)
+Five sets of paired-end RNA-seq data were simulated based on the following data sets:
+
+|sim data name | genuine data |
+|:-------------|:-------------|
+|sim_adipose   |ArrayExpress E-MTAB-513:ERR030880|
+|sim_brain     |ArrayExpress E-MTAB-513:ERR030882|
+|sim_colon     |ArrayExpress E-MTAB-513:ERR030884|
+|sim_heart     |ArrayExpress E-MTAB-513:ERR030886|
+|sim_testis    |ArrayExpress E-MTAB-513:ERR030873|
+
 
 The simulated 50 base paired-end reads are available at:
 <https://data.broadinstitute.org/Trinity/CTAT_FUSIONTRANS_BENCHMARKING/on_simulated_data/sim_50/reads/>
