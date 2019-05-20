@@ -185,6 +185,52 @@ We refer to the above mode of scoring as 'strict'.  In addition, we have alterna
 *  Allow paralogs:  Gene prediction A--B is additionally considered a TP if the truth set includes A'--B' where A' is identified as a putative paralog of A, and likewise for B and B'.
 
 
->The lists of paralogous gene clusters were computed using Markov clustering (<http://micans.org/mcl/>) as described (${FUSION_BENCHMARK}/resources/notes), and with data provided as: (${FUSION_BENCHMARK}/resources/paralog_clusters.dat}.
+>The lists of paralogous gene clusters were computed using Markov clustering (<http://micans.org/mcl/>) as described (${FUSION_BENCHMARK}/resources/notes), and with data provided as: (${FUSION_BENCHMARK}/resources/paralog_clusters.dat}).
+
+
+### Truth sets:
+
+In the case of the simulated data set, the 'truth set' fusions are well defined, as they are constructed de novo and used as the substrates used for simulating corresponding RNA-Seq data.
+
+For scoring the cancer cell line fusion data set, there is no absolute truth set. Instead, we operationally define the truth set as those fusions that are predicted as such by at least N methods.   For those fusions that are predicted by at least 1 method but less than (N-1) methods, it isn't clear whether they should be treated as FP; we include the option to simply ignore those fusions and not score them as TP or FP.
+
+
+The fusion prediction scoring routine is implemented in the benchmarking suite as follows:
+
+    ${FUSION_SIMULATOR}/benchmarking/fusion_preds_to_TP_FP_FN.pl
+
+with usage:
+ 
+    #################################################################################################
+    #
+    # Required:
+    #
+    #  --truth_fusions <string>   file containing a list of the true fusions.
+    #
+    #  --fusion_preds <string>    fusion predictions ranked accordingly.
+    #
+    #
+    # Optional:
+    #
+    #  --unsure_fusions <string>   fusions where we're not sure if it's a TP or FP
+    #
+    #  --allow_reverse_fusion     if true fusion is A--B, allow for it to be reported as B--A
+    #
+    #  --allow_paralogs <string>  file containing tab-delimited list of paralog clusters
+    #                             so if TP_A--TP_B  is a true fusion,
+    #                               paraA1--paraB2  would be considered an ok proxy and scored as a TP.
+    #
+    ##################################################################################################
+
+
+
+An example execution of the scoring script would be:
+
+    ${FUSION_SIMULATOR}/benchmarking/fusion_preds_to_TP_FP_FN.pl \
+        --truth_fusions sim_50.truth_set.dat \
+        --fusion_preds preds.collected.gencode_mapped.wAnnot.filt \
+        --allow_reverse_fusion \
+        --allow_paralogs ${FUSION_BENCHMARK}/resources/paralog_clusters.dat \
+        > preds.collected.gencode_mapped.wAnnot.filt.scored
 
 
