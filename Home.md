@@ -287,3 +287,15 @@ and are formatted as follows:
     STAR-Fusion     22      1523    1       977     0.61    1       0.758
     ...
 
+
+
+
+##### 8.  Precision-Recall (PR) curves and PR-AUC
+
+Precision-Recall (PR) curves and PR-AUC are computed from the ROC file like so:
+
+     ${FUSION_SIMULATOR}/calc_PR.py \
+         --in_ROC preds.collected.gencode_mapped.wAnnot.filt.scored.ROC \
+         --out_PR preds.collected.gencode_mapped.wAnnot.filt.scored.PR \
+            | sort -k2,2gr | tee preds.collected.gencode_mapped.wAnnot.filt.scored.PR.AUC
+
