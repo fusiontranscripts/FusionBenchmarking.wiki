@@ -53,3 +53,7 @@ The simulated 101 base paired-end reads are available at:
 Fusion prediction output files from running various fusion predictors on these data are available at
 <https://data.broadinstitute.org/Trinity/CTAT_FUSIONTRANS_BENCHMARKING/on_simulated_data/sim_101/samples/>
 
+## Cancer Cell Line RNA-seq Evaluation Data
+
+[Sixty cancer cell lines] were targeted for benchmarking accuracy of fusion predictors.
+
