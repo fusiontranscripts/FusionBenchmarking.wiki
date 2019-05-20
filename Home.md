@@ -252,3 +252,38 @@ If the same fusion prediction shows up multiple times (actually or 'effectively'
 
 You'll also see two additional columns: 'explanation' and 'selected_fusion'. Explanation provides a short description of why the classification was assigned as observed, and 'selected_fusion' identifies the 'truth set' fusion that is being assigned here, which is particularly useful when the predicted fusion is being treated as a proxy for the truth set fusion.
 
+
+#### 7.  ROC curves are computed based on TP, FP, FN, and minimum evidence thresholds.
+
+ROC curves are computed like so:
+
+    ${FUSION_SIMULATOR}/benchmarking/all_TP_FP_FN_to_ROC.pl \
+       preds.collected.gencode_mapped.wAnnot.filt.scored \
+       > preds.collected.gencode_mapped.wAnnot.filt.scored.ROC
+
+and are formatted as follows:
+
+    prog    min_sum_frags   TP      FP      FN      TPR     PPV     F1
+    STAR-Fusion     2       1976    2       524     0.79    1       0.883
+    STAR-Fusion     3       1939    2       561     0.78    1       0.876
+    STAR-Fusion     4       1897    2       603     0.76    1       0.864 
+    STAR-Fusion     5       1870    2       630     0.75    1       0.857
+    STAR-Fusion     6       1841    2       659     0.74    1       0.851
+    STAR-Fusion     7       1813    2       687     0.73    1       0.844
+    STAR-Fusion     8       1784    2       716     0.71    1       0.830
+    STAR-Fusion     9       1756    2       744     0.70    1       0.824
+    STAR-Fusion     10      1726    2       774     0.69    1       0.817
+    STAR-Fusion     11      1708    2       792     0.68    1       0.810
+    STAR-Fusion     12      1690    2       810     0.68    1       0.810
+    STAR-Fusion     13      1672    2       828     0.67    1       0.802
+    STAR-Fusion     14      1656    2       844     0.66    1       0.795
+    STAR-Fusion     15      1642    2       858     0.66    1       0.795
+    STAR-Fusion     16      1625    2       875     0.65    1       0.788
+    STAR-Fusion     17      1614    2       886     0.65    1       0.788
+    STAR-Fusion     18      1595    1       905     0.64    1       0.780
+    STAR-Fusion     19      1576    1       924     0.63    1       0.773
+    STAR-Fusion     20      1558    1       942     0.62    1       0.765
+    STAR-Fusion     21      1539    1       961     0.62    1       0.765
+    STAR-Fusion     22      1523    1       977     0.61    1       0.758
+    ...
+
