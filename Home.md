@@ -154,3 +154,20 @@ sim_heart       MapSplice       PADI1--PKN2     1579    2852    PADI1   PKN2,RNU
 sim_heart       STARSEQR        FAM71B--ZNF382  21      54      FAM71B,ITK      CTD-3234P18.2,ZNF382,ZNF529
 ```
 
+Below, we refer to the set of Gencode genes mapped to any gene X as gencode_mapped(X).
+
+#### 4.  Adding annotation to fusion partners:
+
+Our [FusionAnnotator module](https://github.com/FusionAnnotator/FusionAnnotator/wiki) (which comes with a complete STAR-Fusion installation) was used to add basic meta data to the fusion predictions, primarily to identify genes of mitochondrial origin and to flag those predictions involving sequence-similar sequences (BLASTN, E<1e-3) and genes on the same chromosome and within 100kb are flagged as 'neighbors'.
+
+    ${FUSION_ANNOTATOR}/FusionAnnotator --annotate preds.collected.gencode_mapped  -C 2 > preds.collected.gencode_mapped.wAnnot
+
+>annotations are added as a column to the tab-delimited file.
+
+#### 5.  Consistent filtering of all fusion predictions
+
+All predictions regardless of prediction method were filtered consistently to remove any fusion pairs identified as sequence-similar, neighbors, involving genes of mitochondrial origin, or involving HLA genes (which often contain discordantly mapped reads due to the naturally high sequence diversity in those genomic regions).
+
+    ${FUSION_BENCHMARK}/benchmarking/filter_collected_preds.pl preds.collected.gencode_mapped.wAnnot > preds.collected.gencode_mapped.wAnnot.filt
+
+
