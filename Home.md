@@ -68,4 +68,29 @@ Fusion prediction output files from running various fusion predictors on these d
 <https://data.broadinstitute.org/Trinity/CTAT_FUSIONTRANS_BENCHMARKING/on_cancer_cell_lines/samples/>
 
 
+## Benchmarking Methods and Utilities
+
+The following series of operations were taken to collect the list of fusion predictions from the sets of raw result files, score the predictions as true positives (TP), false positives (FP) or false negatives (FN), compute accuracy measures according to minimum evidence thresholds (generate ROC curves), compute precision recall (PR) curves and compute the area under the PR curve (AUC).
+
+#### Organizing fusion prediction files
+
+We identify the result files containing the fusion predictions for each method of interest like so:
+
+    find ./samples -type f | ${FUSION_BENCHMARKING}/util/make_file_listing_input_table.pl  > fusion_result_file_listing.dat
+
+which generates a tab-delimited file listing the sample, program name, and path to the prediction output file.    For example:
+
+```
+sim_brain	PRADA	./samples/sim_brain/PRADA/prada_fusions/prada.fus.summary.txt
+sim_colon	TrinityFusion-D	./samples/sim_colon/TRINITY_FUSION_D_hg19/TrinityFusion-D.fusion_predictions.tsv
+sim_adipose	ChimPipe	./samples/sim_adipose/CHIMPIPE/chimericJunctions_chimpipe.txt
+sim_heart	JAFFA-Assembly	./samples/sim_heart/JAFFA_ASSEMBLY/jaffa_results.csv
+sim_brain	TopHat-Fusion	./samples/sim_brain/TOPHAT_FUSION/tophatfusion_out/result.txt
+sim_colon	ChimeraScan	./samples/sim_colon/CHIMERASCAN/chimeras.bedpe
+sim_adipose	JAFFA-Assembly	./samples/sim_adipose/JAFFA_ASSEMBLY/jaffa_results.csv
+sim_brain	STARCHIP_csm10_pGm2_May012019	./samples/sim_brain/STARCHIP_csm10_pGm2_May012019/starchip.summary
+sim_brain	InFusion	./samples/sim_brain/INFUSION_CF3/infusion_output/fusions.txt
+sim_testis	TrinityFusion-D	./samples/sim_testis/TRINITY_FUSION_D_hg19/TrinityFusion-D.fusion_predictions.tsv
+sim_heart	STAR_FUSION_v1.5	./samples/sim_heart/STAR_FUSION_v1.5_hg19_Apr042019/star-fusion.fusion_predictions.abridg
+```
 
