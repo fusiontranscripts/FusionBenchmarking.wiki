@@ -188,7 +188,7 @@ We refer to the above mode of scoring as 'strict'.  In addition, we have alterna
 >The lists of paralogous gene clusters were computed using Markov clustering (<http://micans.org/mcl/>) as described (${FUSION_BENCHMARK}/resources/notes), and with data provided as: (${FUSION_BENCHMARK}/resources/paralog_clusters.dat}).
 
 
-### Truth sets:
+##### Truth sets:
 
 In the case of the simulated data set, the 'truth set' fusions are well defined, as they are constructed de novo and used as the substrates used for simulating corresponding RNA-Seq data.
 
