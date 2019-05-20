@@ -294,7 +294,7 @@ and are formatted as follows:
 
 Precision-Recall (PR) curves and PR-AUC are computed from the ROC file like so:
 
-     ${FUSION_SIMULATOR}/calc_PR.py \
+     ${FUSION_BENCHMARK}/calc_PR.py \
          --in_ROC preds.collected.gencode_mapped.wAnnot.filt.scored.ROC \
          --out_PR preds.collected.gencode_mapped.wAnnot.filt.scored.PR \
             | sort -k2,2gr | tee preds.collected.gencode_mapped.wAnnot.filt.scored.PR.AUC
