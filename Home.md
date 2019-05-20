@@ -16,7 +16,7 @@ Reads were simulated based on genuine RNA-seq data sets containing either 50 or 
 
 #### Simulated 50 base paired-end reads.
 
-Five sets of paired-end RNA-seq data were simulated based on the following data sets:
+Five sets of paired-end RNA-seq data were simulated based on the following data sets from the [Illumina Human Body Map project](https://www.ebi.ac.uk/arrayexpress/experiments/E-MTAB-513/):
 
 |sim data name | genuine data |
 |:-------------|:-------------|
@@ -32,7 +32,17 @@ The simulated 50 base paired-end reads are available at:
 
 #### Simulated 101 base paired-end reads
 
-(samples defined)
+Five sets of paired-end RNA-seq data were simulated based on the following data sets derived from [Cancer Cell Line Encyclopedia project](https://portals.broadinstitute.org/ccle)
+
+|sim data name | genuine data |
+|:-------------|:-------------|
+|sim1_reads    |G27488.SNU-620.2|
+|sim2_reads     |G28535.OVTOKO|
+|sim3_reads     |G25214.MKN7|
+|sim4_reads     |G30608.SW_780|
+|sim5_reads     |G27376.COLO_792.1|
+
+>each uses the same set of target fusion transcripts as used above with the simulated PE 50 data set.
 
 The simulated 101 base paired-end reads are available at:
 <https://data.broadinstitute.org/Trinity/CTAT_FUSIONTRANS_BENCHMARKING/on_simulated_data/sim_101/reads/>
