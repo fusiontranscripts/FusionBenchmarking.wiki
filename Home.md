@@ -247,3 +247,8 @@ FN      sim_adipose     deFuse  SYCN--AL354898.1        0       0       .       
 FN      sim_adipose     TrinityFusion-D ARL5C--PXDNL    0       0       .       .       prediction_lacking      .
 TP      sim_adipose     ARRIBA_hc       DKK1--C1ORF220  601     300     DKK1    C1ORF220,C1ORF220,TEX35 first encounter of TP ARRIBA_hc,sim_adipose|DKK1--C1ORF220      sim_adipose|DKK1--C1ORF220
 ```
+
+If the same fusion prediction shows up multiple times (actually or 'effectively' - given allow-reverse or paralog equivalence options), it will only be scored as TP or FP once.   The other instances will show up as NA-TP or NA-FP and not contribute towards the accuracy assessment.
+
+You'll also see two additional columns: 'explanation' and 'selected_fusion'. Explanation provides a short description of why the classification was assigned as observed, and 'selected_fusion' identifies the 'truth set' fusion that is being assigned here, which is particularly useful when the predicted fusion is being treated as a proxy for the truth set fusion.
+
