@@ -55,5 +55,5 @@ Fusion prediction output files from running various fusion predictors on these d
 
 ## Cancer Cell Line RNA-seq Evaluation Data
 
-[Sixty cancer cell lines] were targeted for benchmarking accuracy of fusion predictors.
+[Sixty cancer cell lines](sixty-cancer-cell-lines) were targeted for benchmarking accuracy of fusion predictors.
 
