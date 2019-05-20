@@ -137,3 +137,20 @@ Fusion prediction gene mappings were performed like so:
        ${FUSION_BENCHMARK}/resources/genes.aliases \
        > preds.collected.gencode_mapped
 
+This adds the lists of Gencode genes that map to each of the predicted fusion partners A--B, provided as separate columns, one for gene A and another for gene B:
+
+```
+sample  prog    fusion  J       S       mapped_gencode_A_gene_list      mapped_gencode_B_gene_list
+sim_adipose     TopHat-Fusion   FRMPD3--SP8     3       9       FRMPD3,FRMPD3-AS1       SP8
+sim_testis      STARCHIP_csm10_pGm2_May012019   CYB5R2--FMR1    19      40      CYB5R2  FMR1,FMR1-IT1
+sim_brain       TrinityFusion-D PPP1R3A--ASB15  127     362     PPP1R3A ASB15,RP11-390E23.3
+sim_heart       PRADA   NCDN--ATP12A    18      20      KIAA0319L,NCDN  ATP12A,RNY1P7,RPL26P34
+sim_colon       STARSEQR        DHX30--ENPP4    1       3       DHX30,MIR1226   ENPP4
+sim_heart       nFuse   KIR3DL2--FARS2  5941    9       KIR3DL1,KIR3DL2 FARS2,HNRNPA1P37,RP1-232P20.1,RP1-256G22.2,RP3-520B18.1
+sim_heart       TrinityFusion-D MTIF2--TBX21    3       5       MTIF2   TBX21
+sim_adipose     STARSEQR        XRCC1--MORC2    1034    5233    L34079.2,L34079.3,L34079.4,PINLYP,XRCC1 MORC2,MORC2-AS1
+sim_adipose     InFusion        GALT,RP11-195F19.29--GAGE12E    3       4       GALT,IL11RA     GAGE12E,GAGE12H
+sim_heart       MapSplice       PADI1--PKN2     1579    2852    PADI1   PKN2,RNU6-125P,RP11-76N22.2,TCEB1P19
+sim_heart       STARSEQR        FAM71B--ZNF382  21      54      FAM71B,ITK      CTD-3234P18.2,ZNF382,ZNF529
+```
+
