@@ -72,11 +72,11 @@ Fusion prediction output files from running various fusion predictors on these d
 
 The following series of operations were taken to collect the list of fusion predictions from the sets of raw result files, score the predictions as true positives (TP), false positives (FP) or false negatives (FN), compute accuracy measures according to minimum evidence thresholds (generate ROC curves), compute precision recall (PR) curves and compute the area under the PR curve (AUC).
 
-#### Organizing fusion prediction files
+#### 1. Organizing fusion prediction files
 
 We identify the result files containing the fusion predictions for each method of interest like so:
 
-    find ./samples -type f | ${FUSION_BENCHMARKING}/util/make_file_listing_input_table.pl  > fusion_result_file_listing.dat
+    find ./samples -type f | ${FUSION_BENCHMARK}/util/make_file_listing_input_table.pl  > fusion_result_file_listing.dat
 
 which generates a tab-delimited file listing the sample, program name, and path to the prediction output file.    For example:
 
@@ -96,7 +96,7 @@ sim_heart	STAR_FUSION_v1.5	./samples/sim_heart/STAR_FUSION_v1.5_hg19_Apr042019/s
 
 #### 2.  Collecting the fusion prediction results into a consistent format:
 
-    ${FUSION_BENCHMARKING}/benchmarking/collect_preds.pl fusion_result_file_listing.dat > preds.collected
+    ${FUSION_BENCHMARK}/benchmarking/collect_preds.pl fusion_result_file_listing.dat > preds.collected
 
 with formatting like so:
 
@@ -119,3 +119,21 @@ sim_adipose	deFuse	PPT1--PHF5A	6542	59
 ```
 
 Here, J = number of junction (split) reads, and S = number of spanning fragments.
+
+
+#### 3.  Mapping gene partners to Gencode v19 genes.
+
+Many of the fusion prediction tools come with their own bundle of genome and annotation resources, which may contain gene symbols or coordinates that do not match up directly to the genome resources being used by the benchmarking analysis suite (Hg19 and Gencode v19).  In addition, it is sometimes the case that certain genes may overlap each other on the same genomic coordinates, and different programs may report different fusion partners based on similar if not identical fusion events.  To allow for more amenable comparisons among tools, we map gene fusion partners based on recognizable gene identifiers or based on Hg19 coordinate mappings to all overlapping genes in the Gencode v19 annotation set.  Any such overlapping gene is then allowed as an acceptable proxy for the 'true' fusion partner and scored as a TP.
+
+Gene coordinates were extracted from the genome resource bundles provided with the different fusion predictors and provided along with the reference Gencode v19 coordinates as shown below. For those genome bundles leveraging Hg38, coordinates were transformed to the Hg19 coordinate system using the UCSC LiftOver <https://genome-store.ucsc.edu/> utility.
+
+In addition, Ensembl (ENSG-style) gene identifiers were converted to the more recognizable gene symbols (as shown below).
+
+Fusion prediction gene mappings were performed like so:
+
+    ${FUSION_SIMULATOR}/benchmarking/map_gene_symbols_to_gencode.pl \
+       preds.collected \
+       ${FUSION_BENCHMARK}/resources/genes.coords.gz \
+       ${FUSION_BENCHMARK}/resources/genes.aliases \
+       > preds.collected.gencode_mapped
+
