@@ -1,1 +1,31 @@
-Fusion Transcript Benchmarking Toolkit
+# Fusion Transcript Benchmarking Toolkit
+
+The Fusion Transcript Benchmarking Toolkit provides a set of data and software resources for benchmarking the accuracy of fusion transcript prediction methods.  Both simulated and genuine cancer RNA-seq data are provided for evaluation.
+
+## Simulated Fusion Data Sets
+
+Simulated chimeric transcripts were generated using custom scripts, developed and released as the Fusion Simulator Toolkit (https://FusionSimulatorToolkit.github.io).
+
+### Simulated Fusion Targets
+
+We generated 5 sets of 500 fusion transcripts each, available here <https://data.broadinstitute.org/Trinity/CTAT_FUSIONTRANS_BENCHMARKING/on_simulated_data/simulated_fusion_transcript_sequences/>. 
+
+### Simulated Reads
+
+Reads were simulated based on genuine RNA-seq data sets containing either 50 or 101 base length paired end data sets, as described below.
+
+#### Simulated 50 base paired-end reads.
+
+(samples defined)
+
+The simulated 50 base paired-end reads are available at:
+<https://data.broadinstitute.org/Trinity/CTAT_FUSIONTRANS_BENCHMARKING/on_simulated_data/sim_50/reads/>
+
+#### Simulated 101 base paired-end reads
+
+(samples defined)
+
+The simulated 101 base paired-end reads are available at:
+<https://data.broadinstitute.org/Trinity/CTAT_FUSIONTRANS_BENCHMARKING/on_simulated_data/sim_101/reads/>
+
+
