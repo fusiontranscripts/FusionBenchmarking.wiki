@@ -12,7 +12,7 @@ We generated 5 sets of 500 fusion transcripts each, available here <https://data
 
 ### Simulated Reads
 
-Reads were simulated based on genuine RNA-seq data sets containing either 50 or 101 base length paired end data sets, as described below.
+Reads were simulated based on genuine RNA-seq data sets containing either 50 or 101 base length 30M total paired end data sets, as described below.
 
 #### Simulated 50 base paired-end reads.
 
@@ -56,4 +56,16 @@ Fusion prediction output files from running various fusion predictors on these d
 ## Cancer Cell Line RNA-seq Evaluation Data
 
 [Sixty cancer cell lines](sixty-cancer-cell-lines) were targeted for benchmarking accuracy of fusion predictors.
+
+From each cell line, 20M PE reads were extracted to define the target data sets.
+
+The reads leveraged for evaluation are provided at:
+<https://data.broadinstitute.org/Trinity/CTAT_FUSIONTRANS_BENCHMARKING/on_cancer_cell_lines/reads/>
+
+For the publicly available cell line RNA-seq data derived from SRA, the actual fastq files targeted for fusion detection are provided. For those reads derived from the CCLE project, the read names for the subset of reads comprising the target data sets are provided.  The CCLE data use agreement doesn't allow us to provide the raw read sequences themselves.  After you obtain the raw data from CCLE, you can extract the corresponding reads to construct the target data sets used here.
+
+Fusion prediction output files from running various fusion predictors on these data are available at:
+<https://data.broadinstitute.org/Trinity/CTAT_FUSIONTRANS_BENCHMARKING/on_cancer_cell_lines/samples/>
+
+
 
