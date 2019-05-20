@@ -158,7 +158,7 @@ Below, we refer to the set of Gencode genes mapped to any gene X as gencode_mapp
 
 #### 4.  Adding annotation to fusion partners:
 
-Our [FusionAnnotator module](https://github.com/FusionAnnotator/FusionAnnotator/wiki) (which comes with a complete STAR-Fusion installation) was used to add basic meta data to the fusion predictions, primarily to identify genes of mitochondrial origin and to flag those predictions involving sequence-similar sequences (BLASTN, E<1e-3) and genes on the same chromosome and within 100kb are flagged as 'neighbors'.
+Our [FusionAnnotator module](https://github.com/FusionAnnotator/FusionAnnotator/wiki) (which comes with a complete STAR-Fusion installation) was used to add basic meta data to the fusion predictions, primarily to identify genes of mitochondrial origin and to flag those predictions involving sequence-similar sequences and genes on the same chromosome and within 100kb are flagged as 'neighbors'.
 
     ${FUSION_ANNOTATOR}/FusionAnnotator --annotate preds.collected.gencode_mapped  -C 2 > preds.collected.gencode_mapped.wAnnot
 
@@ -169,5 +169,22 @@ Our [FusionAnnotator module](https://github.com/FusionAnnotator/FusionAnnotator/
 All predictions regardless of prediction method were filtered consistently to remove any fusion pairs identified as sequence-similar, neighbors, involving genes of mitochondrial origin, or involving HLA genes (which often contain discordantly mapped reads due to the naturally high sequence diversity in those genomic regions).
 
     ${FUSION_BENCHMARK}/benchmarking/filter_collected_preds.pl preds.collected.gencode_mapped.wAnnot > preds.collected.gencode_mapped.wAnnot.filt
+
+#### 6.  Scoring of fusion predictions
+
+The fusion predictions for each method and sample were scored accordingly:
+
+*  TP:  fusion prediction A--B was scored as TP if fusion A--B is a member of the truth set, or gene A' is a member of gencode_mapped(A) and gene B' is included among gencode_mapped(B) and fusion prediction A'--B' is a member of the truth set.
+
+*  FP: prediction is not recognized as a member of the truth set according to the above definition.
+
+*  FN: a 'truth set' fusion prediction that was not identified as a TP.
+
+We refer to the above mode of scoring as 'strict'.  In addition, we have alternative lenient scoring methods
+
+*  Allow paralogs:  Gene prediction A--B is additionally considered a TP if the truth set includes A'--B' where A' is identified as a putative paralog of A, and likewise for B and B'.
+
+
+>The lists of paralogous gene clusters were computed using Markov clustering (<http://micans.org/mcl/>) as described (${FUSION_BENCHMARK}/resources/notes), and with data provided as: (${FUSION_BENCHMARK}/resources/paralog_clusters.dat}.
 
 
