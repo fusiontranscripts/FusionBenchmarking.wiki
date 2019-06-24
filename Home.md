@@ -131,7 +131,7 @@ In addition, Ensembl (ENSG-style) gene identifiers were converted to the more re
 
 Fusion prediction gene mappings were performed like so:
 
-    ${FUSION_SIMULATOR}/benchmarking/map_gene_symbols_to_gencode.pl \
+    ${FUSION_BENCHMARK}/benchmarking/map_gene_symbols_to_gencode.pl \
        preds.collected \
        ${FUSION_BENCHMARK}/resources/genes.coords.gz \
        ${FUSION_BENCHMARK}/resources/genes.aliases \
@@ -197,7 +197,7 @@ For scoring the cancer cell line fusion data set, there is no absolute truth set
 
 The fusion prediction scoring routine is implemented in the benchmarking suite as follows:
 
-    ${FUSION_SIMULATOR}/benchmarking/fusion_preds_to_TP_FP_FN.pl
+    ${FUSION_BENCHMARK}/benchmarking/fusion_preds_to_TP_FP_FN.pl
 
 with usage:
  
@@ -226,7 +226,7 @@ with usage:
 
 An example execution of the scoring script would be:
 
-    ${FUSION_SIMULATOR}/benchmarking/fusion_preds_to_TP_FP_FN.pl \
+    ${FUSION_BENCHMARK}/benchmarking/fusion_preds_to_TP_FP_FN.pl \
         --truth_fusions sim_50.truth_set.dat \
         --fusion_preds preds.collected.gencode_mapped.wAnnot.filt \
         --allow_reverse_fusion \
@@ -257,7 +257,7 @@ You'll also see two additional columns: 'explanation' and 'selected_fusion'. Exp
 
 ROC curves are computed like so:
 
-    ${FUSION_SIMULATOR}/benchmarking/all_TP_FP_FN_to_ROC.pl \
+    ${FUSION_BENCHMARK}/benchmarking/all_TP_FP_FN_to_ROC.pl \
        preds.collected.gencode_mapped.wAnnot.filt.scored \
        > preds.collected.gencode_mapped.wAnnot.filt.scored.ROC
 
