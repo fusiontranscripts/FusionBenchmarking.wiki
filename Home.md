@@ -10,7 +10,7 @@ Simulated chimeric transcripts were generated using custom scripts, developed an
 
 We generated 5 sets of 500 fusion transcripts each, available here 
 - 50 base PE reads: [https://zenodo.org/records/13354907](https://zenodo.org/records/13354907) (also includes fusion template sequences)
-- 101 base PE reads: [https://zenodo.org/records/13359589]
+- 101 base PE reads: [https://zenodo.org/records/13359589](https://zenodo.org/records/13359589)
 
 <https://data.broadinstitute.org/Trinity/CTAT_FUSIONTRANS_BENCHMARKING/on_simulated_data/simulated_fusion_transcript_sequences/>. 
 
