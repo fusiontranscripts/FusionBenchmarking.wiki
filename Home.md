@@ -12,8 +12,6 @@ We generated 5 sets of 500 fusion transcripts each, available here
 - 50 base PE reads: [https://zenodo.org/records/13354907](https://zenodo.org/records/13354907) (also includes fusion template sequences)
 - 101 base PE reads: [https://zenodo.org/records/13359589](https://zenodo.org/records/13359589)
 
-<https://data.broadinstitute.org/Trinity/CTAT_FUSIONTRANS_BENCHMARKING/on_simulated_data/simulated_fusion_transcript_sequences/>. 
-
 ### Simulated Reads
 
 Reads were simulated based on genuine RNA-seq data sets containing either 50 or 101 base length 30M total paired end data sets, as described below.
