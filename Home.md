@@ -8,7 +8,11 @@ Simulated chimeric transcripts were generated using custom scripts, developed an
 
 ### Simulated Fusion Targets
 
-We generated 5 sets of 500 fusion transcripts each, available here <https://data.broadinstitute.org/Trinity/CTAT_FUSIONTRANS_BENCHMARKING/on_simulated_data/simulated_fusion_transcript_sequences/>. 
+We generated 5 sets of 500 fusion transcripts each, available here 
+- 50 base PE reads: [https://zenodo.org/records/13354907](https://zenodo.org/records/13354907) (also includes fusion template sequences)
+- 101 base PE reads: [https://zenodo.org/records/13359589]
+
+<https://data.broadinstitute.org/Trinity/CTAT_FUSIONTRANS_BENCHMARKING/on_simulated_data/simulated_fusion_transcript_sequences/>. 
 
 ### Simulated Reads
 
@@ -27,11 +31,8 @@ Five sets of paired-end RNA-seq data were simulated based on the following data 
 |sim_testis    |ArrayExpress E-MTAB-513:ERR030873|
 
 
-The simulated 50 base paired-end reads are available at:
-<https://data.broadinstitute.org/Trinity/CTAT_FUSIONTRANS_BENCHMARKING/on_simulated_data/sim_50/reads/>
-
-Fusion prediction output files from running various fusion predictors on these data are available at
-<https://data.broadinstitute.org/Trinity/CTAT_FUSIONTRANS_BENCHMARKING/on_simulated_data/sim_50/samples/>
+The simulated 50 base paired-end reads and fusion predictions are available at:
+[https://zenodo.org/records/13354907](https://zenodo.org/records/13354907)
 
 #### Simulated 101 base paired-end reads
 
@@ -47,11 +48,8 @@ Five sets of paired-end RNA-seq data were simulated based on the following data 
 
 >each uses the same set of target fusion transcripts as used above with the simulated PE 50 data set.
 
-The simulated 101 base paired-end reads are available at:
-<https://data.broadinstitute.org/Trinity/CTAT_FUSIONTRANS_BENCHMARKING/on_simulated_data/sim_101/reads/>
-
-Fusion prediction output files from running various fusion predictors on these data are available at
-<https://data.broadinstitute.org/Trinity/CTAT_FUSIONTRANS_BENCHMARKING/on_simulated_data/sim_101/samples/>
+The simulated 101 base paired-end reads and fusion predictions are available at:
+[https://zenodo.org/records/13359589](https://zenodo.org/records/13359589)
 
 ## Cancer Cell Line RNA-seq Evaluation Data
 
@@ -59,13 +57,10 @@ Fusion prediction output files from running various fusion predictors on these d
 
 From each cell line, 20M PE reads were extracted to define the target data sets.
 
-The reads leveraged for evaluation are provided at:
-<https://data.broadinstitute.org/Trinity/CTAT_FUSIONTRANS_BENCHMARKING/on_cancer_cell_lines/reads/>
+The reads and fusion predictions leveraged for evaluation are provided at:
+[https://zenodo.org/records/13363154](https://zenodo.org/records/13363154)
 
 For the publicly available cell line RNA-seq data derived from SRA, the actual fastq files targeted for fusion detection are provided. For those reads derived from the CCLE project, the read names for the subset of reads comprising the target data sets are provided.  The CCLE data use agreement doesn't allow us to provide the raw read sequences themselves.  After you obtain the raw data from CCLE, you can extract the corresponding reads to construct the target data sets used here.
-
-Fusion prediction output files from running various fusion predictors on these data are available at:
-<https://data.broadinstitute.org/Trinity/CTAT_FUSIONTRANS_BENCHMARKING/on_cancer_cell_lines/samples/>
 
 
 ## Benchmarking Methods and Utilities
